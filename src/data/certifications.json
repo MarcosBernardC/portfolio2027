@@ -1,0 +1,26 @@
+[
+  {
+    "category": "Programación",
+    "year": "2026",
+    "title": "CS50’s Introduction to Programming with Python",
+    "issuer": "HarvardX",
+    "details": "",
+    "url": "https://cs50.harvard.edu/certificates/dded1d92-417f-4f95-858a-a0b8b8504ee5"
+  },
+  {
+    "category": "Bases de datos",
+    "year": "2024",
+    "title": "Gestión de Base de Datos con SQL",
+    "issuer": "IPAE",
+    "details": "21.6 horas · Ago. - Sep. 2024",
+    "url": "https://cdn.inlearning.edu.pe/ZegelVirtual/Certificado/CALIXTO-18_12_26-7036950-BBYO.pdf"
+  },
+  {
+    "category": "Business Intelligence",
+    "year": "2024",
+    "title": "Power BI",
+    "issuer": "IPAE",
+    "details": "18 horas · Ago. - Sep. 2024",
+    "url": "https://cdn.inlearning.edu.pe/ZegelVirtual/Certificado/CALIXTO-18_12_26-6536960-5Q0A.pdf"
+  }
+]

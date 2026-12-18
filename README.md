@@ -15,10 +15,10 @@ make serve
 ```
 
 ## Estructura
-- `src/partials/` — Fragmentos HTML (`header`, `hero`, `projects`, `stack`, `trajectory`, `footer`).
-- `src/data/projects.json` — Datos de proyectos desacoplados de la vista.
-- `src/js/` — Orquestación y filtros de proyectos.
-- `src/css/partials/` — Fragmentos CSS (`base`, `background`, `header`, `hero`, `projects`, `stack`, `trajectory`, `footer`).
+- `src/partials/` — Fragmentos HTML (`header`, `hero`, `projects`, `stack`, `trajectory`, `certifications`, `footer`).
+- `src/data/projects.json` y `src/data/certifications.json` — Datos desacoplados de la vista.
+- `src/js/` — Orquestación, filtros de proyectos y render de certificaciones.
+- `src/css/partials/` — Fragmentos CSS (`base`, `background`, `header`, `hero`, `projects`, `stack`, `trajectory`, `certifications`, `footer`).
 - `src/css/styles.css` — CSS ensamblado a partir de `src/css/partials/*.css` (no editar a mano).
 - `index.html` — HTML ensamblado a partir de `src/partials/*.html` (no editar a mano).
 - `scripts/build.py` — Ensambla los partials HTML y CSS en `index.html` y `src/css/styles.css`.

@@ -1,6 +1,8 @@
 import { loadProjects, renderProjects, slideRenderProjects } from "./projects.js";
+import { loadCertifications, renderCertifications } from "./certifications.js";
 
 const grid = document.querySelector("#projects-grid");
+const certificationsGrid = document.querySelector("#certifications-grid");
 const buttons = [...document.querySelectorAll(".filter-btn")];
 
 let projects = [];
@@ -13,6 +15,16 @@ try {
 } catch (err) {
   if (grid) {
     grid.innerHTML = `<p>No se pudieron cargar los proyectos en este momento.</p>`;
+  }
+  console.error(err);
+}
+
+try {
+  const certifications = await loadCertifications();
+  renderCertifications(certificationsGrid, certifications);
+} catch (err) {
+  if (certificationsGrid) {
+    certificationsGrid.innerHTML = `<p>No se pudieron cargar las certificaciones en este momento.</p>`;
   }
   console.error(err);
 }
