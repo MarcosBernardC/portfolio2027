@@ -1,0 +1,58 @@
+[
+  {
+    "title": "ShowMeKeyGlow",
+    "category": "producto",
+    "status": "En progreso · UI/UX",
+    "summary": "Utilidad de escritorio para visualizar teclas y modificadores con modos compactos, temas (Carbon Academia Dark) y build sin consola vía PyInstaller. Arquitectura guiada con apoyo agéntico.",
+    "tags": ["Python", "PySide6 / QML", "PyInstaller", "AI-assisted"],
+    "url": "https://github.com/MarcosBernardC"
+  },
+  {
+    "title": "Fork de leaf",
+    "category": "producto",
+    "status": "Fork propio",
+    "summary": "Adaptación personal con paletas temáticas, numeración automática y cabecera de títulos variables para mantener coherencia editorial.",
+    "tags": ["Fork", "Temas", "Documentación"],
+    "url": "https://github.com/MarcosBernardC"
+  },
+  {
+    "title": "ohm-tui",
+    "category": "python",
+    "status": "En desarrollo",
+    "summary": "Interfaz interactiva en terminal para cálculos eléctricos y ley de Ohm, enfocada en usabilidad desde teclado.",
+    "tags": ["Python", "TUI", "CLI"],
+    "url": "https://github.com/MarcosBernardC"
+  },
+  {
+    "title": "Automatización de certificados metrológicos",
+    "category": "python",
+    "status": "Caso real",
+    "summary": "Flujo en Python para acelerar la emisión de certificados y reducir tiempos operativos frente al proceso manual.",
+    "tags": ["Python", "Automatización", "Metrología"],
+    "url": "#proyectos"
+  },
+  {
+    "title": "Tablero comercial en Power BI",
+    "category": "python",
+    "status": "Caso real",
+    "summary": "Visualización conectada a registros operativos para seguimiento de ventas y soporte técnico.",
+    "tags": ["Power BI", "SQL", "Sheets"],
+    "url": "#proyectos"
+  },
+  {
+    "title": "Recuperación de contador industrial (PIC)",
+    "category": "hardware",
+    "status": "Hardware",
+    "summary": "Diagnóstico de PCB, adaptación de entradas y programación de firmware en PIC16F877A para línea de producción.",
+    "tags": ["PIC", "Firmware", "PCB"],
+    "url": "#proyectos"
+  },
+  {
+    "title": "Mantenimiento electrónico de equipos ONT",
+    "category": "hardware",
+    "status": "Operación",
+    "summary": "Coordinación de planes de mantenimiento y supervisión de equipo técnico en telecomunicaciones.",
+    "tags": ["Telecom", "Mantenimiento", "SLA"],
+    "url": "#proyectos"
+  }
+]
