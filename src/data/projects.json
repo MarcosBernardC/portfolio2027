@@ -15,42 +15,42 @@
     "tags": ["Fork", "Temas", "Documentación"],
     "url": "https://github.com/MarcosBernardC"
   },
-  {
-    "title": "ohm-tui",
-    "category": "python",
-    "status": "En desarrollo",
-    "summary": "Interfaz interactiva en terminal para cálculos eléctricos y ley de Ohm, enfocada en usabilidad desde teclado.",
-    "tags": ["Python", "TUI", "CLI"],
-    "url": "https://github.com/MarcosBernardC"
-  },
-  {
-    "title": "Automatización de certificados metrológicos",
-    "category": "python",
-    "status": "Caso real",
-    "summary": "Flujo en Python para acelerar la emisión de certificados y reducir tiempos operativos frente al proceso manual.",
-    "tags": ["Python", "Automatización", "Metrología"],
-    "url": "#proyectos"
-  },
-  {
-    "title": "Tablero comercial en Power BI",
-    "category": "python",
-    "status": "Caso real",
-    "summary": "Visualización conectada a registros operativos para seguimiento de ventas y soporte técnico.",
-    "tags": ["Power BI", "SQL", "Sheets"],
-    "url": "#proyectos"
-  },
+    {
+      "title": "ohm-tui",
+      "category": "python",
+      "status": "Software",
+      "summary": "Herramienta interactiva de terminal para cálculos eléctricos y aplicación de la ley de Ohm, desarrollada en Python con interfaz TUI.",
+      "tags": ["Python", "TUI", "CLI", "Electrónica"],
+      "url": "https://github.com/MarcosBernardC"
+    },
+    {
+      "title": "Automatización de certificados metrológicos",
+      "category": "Office Automation",
+      "status": "Implementado",
+      "summary": "Sistema desarrollado en Python para automatizar la generación de certificados metrológicos, reducir tareas manuales y agilizar los tiempos de emisión.",
+      "tags": ["Python", "Automatización", "Metrología", "Gestión documental"],
+      "url": "#proyectos"
+    },
+    {
+      "title": "Tablero comercial en Power BI",
+      "category": "Business Intelligence",
+      "status": "Implementado",
+      "summary": "Tablero interactivo conectado a registros operativos para analizar ventas, monitorear indicadores comerciales y realizar seguimiento del soporte técnico.",
+      "tags": ["Power BI", "SQL", "Google Sheets", "Data Visualization"],
+      "url": "#proyectos"
+    },
   {
     "title": "Recuperación de contador industrial (PIC)",
-    "category": "hardware",
-    "status": "Hardware",
+    "category": "Embedded Systems",
+    "status": "Implementado",
     "summary": "Diagnóstico de PCB, adaptación de entradas y programación de firmware en PIC16F877A para línea de producción.",
     "tags": ["PIC", "Firmware", "PCB"],
     "url": "#proyectos"
   },
   {
     "title": "Mantenimiento electrónico de equipos ONT",
-    "category": "hardware",
-    "status": "Operación",
+    "category": "Telecommunications",
+    "status": "Operaciones",
     "summary": "Coordinación de planes de mantenimiento y supervisión de equipo técnico en telecomunicaciones.",
     "tags": ["Telecom", "Mantenimiento", "SLA"],
     "url": "#proyectos"

@@ -1,0 +1,11 @@
+.hero {
+  padding: 1.5rem 0 0.25rem;
+}
+
+.hero-copy {
+  margin: 0;
+  font-size: 1.12rem;
+  max-width: 62ch;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}

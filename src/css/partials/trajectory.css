@@ -1,0 +1,10 @@
+.compact-list {
+  margin: 0;
+  padding: 0.9rem 1.1rem 0.9rem 2rem;
+  display: grid;
+  gap: 0.4rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
