@@ -1,9 +1,21 @@
-import { loadProjects, renderProjects, slideRenderProjects } from "./projects.js";
-import { loadCertifications, renderCertifications } from "./certifications.js";
+import {
+  loadProjects,
+  renderProjects,
+  slideRenderProjects,
+} from "../core/projects.js";
+
+import {
+  loadCertifications,
+  renderCertifications,
+} from "../core/certifications.js";
+
+import { initProjectFold } from "./project-fold.js";
 
 const grid = document.querySelector("#projects-grid");
 const certificationsGrid = document.querySelector("#certifications-grid");
 const buttons = [...document.querySelectorAll(".filter-btn")];
+
+initProjectFold(grid);
 
 let projects = [];
 let currentFilter = "all";

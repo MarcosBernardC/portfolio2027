@@ -1,18 +1,30 @@
-export const FILTER_ORDER = ["all", "producto", "python", "hardware"];
+import { fetchJSON } from "./data.js";
 
-export async function loadProjects(url = "src/data/projects.json") {
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`No se pudo cargar ${url} (${res.status})`);
-  }
-  return res.json();
+export const FILTER_ORDER = [
+  "all",
+  "software",
+  "automatizacion",
+  "datos",
+  "electronica",
+];
+
+export const FILTER_GROUPS = {
+  all: () => true,
+  software: (project) => project.category.startsWith("software"),
+  automatizacion: (project) => project.category.startsWith("office"),
+  datos: (project) => project.category.startsWith("data"),
+  electronica: (project) =>
+    project.category.startsWith("electronics") ||
+    project.category.startsWith("embedded"),
+};
+
+export function loadProjects(url = "src/data/projects.json") {
+  return fetchJSON(url);
 }
 
 function buildCardsFragment(projects, filter = "all") {
-  const items =
-    filter === "all"
-      ? projects
-      : projects.filter((project) => project.category === filter);
+  const matches = FILTER_GROUPS[filter] ?? FILTER_GROUPS.all;
+  const items = projects.filter(matches);
 
   const fragment = document.createDocumentFragment();
 
@@ -26,16 +38,37 @@ function buildCardsFragment(projects, filter = "all") {
     const cat = document.createElement("span");
     cat.textContent = project.category;
 
-    const status = document.createElement("span");
-    status.textContent = project.status;
-    meta.append(cat, status);
+    const stack = document.createElement("span");
+    stack.textContent = project.tags?.[0] ?? "Proyecto";
+    meta.append(cat, stack);
 
     const title = document.createElement("h3");
     title.className = "project-title";
     title.textContent = project.title;
 
     const summary = document.createElement("p");
-    summary.textContent = project.summary;
+    summary.className = "project-card__summary";
+
+    const summaryLabel = document.createElement("span");
+    summaryLabel.className = "project-card__summary-label";
+    summaryLabel.textContent = "Resumen";
+
+    const summaryText = document.createElement("span");
+    summaryText.textContent = project.summary ?? "";
+
+    summary.append(summaryLabel, summaryText);
+
+    const tech = document.createElement("p");
+    tech.className = "project-card__tech";
+
+    const techLabel = document.createElement("span");
+    techLabel.className = "project-card__tech-label";
+    techLabel.textContent = "Resumen técnico";
+
+    const techText = document.createElement("span");
+    techText.textContent = project.techSummary ?? "";
+
+    tech.append(techLabel, techText);
 
     const tags = document.createElement("div");
     tags.className = "tags";
@@ -57,7 +90,10 @@ function buildCardsFragment(projects, filter = "all") {
       link.rel = "noreferrer";
     }
 
-    card.append(meta, title, summary, tags, link);
+    card.append(meta, title);
+    if (project.summary) card.append(summary);
+    if (project.techSummary) card.append(tech);
+    card.append(tags, link);
     fragment.append(card);
   }
 

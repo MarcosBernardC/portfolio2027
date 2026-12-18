@@ -1,9 +1,7 @@
-export async function loadCertifications(url = "src/data/certifications.json") {
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`No se pudo cargar ${url} (${res.status})`);
-  }
-  return res.json();
+import { fetchJSON } from "./data.js";
+
+export function loadCertifications(url = "src/data/certifications.json") {
+  return fetchJSON(url);
 }
 
 export function renderCertifications(grid, certifications) {
