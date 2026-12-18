@@ -1,3 +1,5 @@
+export const FILTER_ORDER = ["all", "producto", "python", "hardware"];
+
 export async function loadProjects(url = "src/data/projects.json") {
   const res = await fetch(url);
   if (!res.ok) {
@@ -6,9 +8,7 @@ export async function loadProjects(url = "src/data/projects.json") {
   return res.json();
 }
 
-export function renderProjects(grid, projects, filter = "all") {
-  if (!grid) return;
-
+function buildCardsFragment(projects, filter = "all") {
   const items =
     filter === "all"
       ? projects
@@ -61,5 +61,57 @@ export function renderProjects(grid, projects, filter = "all") {
     fragment.append(card);
   }
 
-  grid.replaceChildren(fragment);
+  return fragment;
+}
+
+export function renderProjects(grid, projects, filter = "all") {
+  if (!grid) return;
+  grid.replaceChildren(buildCardsFragment(projects, filter));
+}
+
+export function getSlideDirection(prevFilter, nextFilter) {
+  const prevIdx = FILTER_ORDER.indexOf(prevFilter);
+  const nextIdx = FILTER_ORDER.indexOf(nextFilter);
+  if (prevIdx === -1 || nextIdx === -1 || prevIdx === nextIdx) {
+    return "forward";
+  }
+  return nextIdx > prevIdx ? "forward" : "backward";
+}
+
+export function slideRenderProjects(grid, projects, prevFilter, nextFilter, state) {
+  if (!grid) return;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced || prevFilter === nextFilter) {
+    renderProjects(grid, projects, nextFilter);
+    return;
+  }
+
+  const direction = getSlideDirection(prevFilter, nextFilter);
+  const outClass = direction === "forward" ? "is-leaving-left" : "is-leaving-right";
+  const inClass = direction === "forward" ? "is-entering-right" : "is-entering-left";
+
+  if (state.timerId) {
+    clearTimeout(state.timerId);
+    state.timerId = null;
+  }
+
+  grid.classList.remove("is-leaving-left", "is-leaving-right", "is-entering-left", "is-entering-right");
+  void grid.offsetWidth;
+  grid.classList.add(outClass);
+
+  const DURATION_OUT = 150;
+  state.timerId = window.setTimeout(() => {
+    renderProjects(grid, projects, nextFilter);
+    grid.classList.remove(outClass);
+    grid.classList.add(inClass);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        grid.classList.remove(inClass);
+      });
+    });
+
+    state.timerId = null;
+  }, DURATION_OUT);
 }
