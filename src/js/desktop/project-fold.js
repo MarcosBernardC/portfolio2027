@@ -77,13 +77,13 @@ export function initProjectFold(grid, { startExpanded = false } = {}) {
   if (!grid) return () => {};
 
   const enhanceAll = () => {
-    for (const card of grid.children) {
+    for (const card of grid.querySelectorAll(".project-card")) {
       enhanceCard(card, startExpanded);
     }
   };
 
   const observer = new MutationObserver(enhanceAll);
-  observer.observe(grid, { childList: true });
+  observer.observe(grid, { childList: true, subtree: true });
   enhanceAll();
 
   return () => observer.disconnect();
